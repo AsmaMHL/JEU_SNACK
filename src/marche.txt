@@ -1,0 +1,174 @@
+
+void deplacement_snack(Plateau *plateau)
+{
+
+    MLV_Keyboard_modifier mod;
+    MLV_Keyboard_button button;
+    MLV_Event event;
+    MLV_Button_state state;
+    int i;
+    Position pos;
+    Position pos_q;
+    int trouve = 0 ; 
+    event = MLV_get_event(&button, &mod, NULL, NULL, NULL, &pos.x, &pos.y, NULL, &state);
+    if (event == MLV_KEY && state == MLV_PRESSED )
+    {
+
+        switch (button)
+        {
+
+        case MLV_KEYBOARD_UP:
+            pos_q = plateau->snack[plateau->taille_Snack - 1];
+
+            for (i = plateau->taille_Snack - 1; i > 0; i--)
+            {
+                plateau->snack[i] = plateau->snack[i - 1];
+            }
+            plateau->snack[0].x--;
+
+            if (plateau->snack[0].x < 0)
+            {
+                plateau->snack[0].x = plateau->nb_ligne - 1;
+            }
+
+            for (i = 1; i < plateau->taille_Snack; i++)
+            {
+                pos = plateau->snack[i];
+                plateau->matrice[pos.x][pos.y].element = SERPENT_CORPS;
+            }
+
+            if (plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element == FRUIT)
+            {
+                plateau->matrice[pos_q.x][pos_q.y].element = SERPENT_CORPS;
+                plateau->taille_Snack++;
+                plateau->snack[plateau->taille_Snack - 1] = pos_q;
+                plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element = VIDE;
+                placer_fruit(plateau);
+            }
+            else
+            {
+                plateau->matrice[pos_q.x][pos_q.y].element = VIDE;
+            }
+            plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element = SERPENT_TETE;
+
+            plateau->direction_actuel = 'u';
+            break;
+
+        case MLV_KEYBOARD_DOWN:
+
+            pos_q = plateau->snack[plateau->taille_Snack - 1];
+
+            for (i = plateau->taille_Snack - 1; i > 0; i--)
+            {
+                plateau->snack[i] = plateau->snack[i - 1];
+            }
+            plateau->snack[0].x++;
+
+            if (plateau->snack[0].x > plateau->nb_ligne - 1)
+            {
+                plateau->snack[0].x = 0;
+            }
+
+            for (i = 1; i < plateau->taille_Snack; i++)
+            {
+                pos = plateau->snack[i];
+                plateau->matrice[pos.x][pos.y].element = SERPENT_CORPS;
+            }
+            if (plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element == FRUIT)
+            {
+                plateau->matrice[pos_q.x][pos_q.y].element = SERPENT_CORPS;
+                plateau->taille_Snack++;
+                plateau->snack[plateau->taille_Snack - 1] = pos_q;
+                plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element = VIDE;
+                placer_fruit(plateau);
+            }
+            else
+            {
+                plateau->matrice[pos_q.x][pos_q.y].element = VIDE;
+            }
+            plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element = SERPENT_TETE;
+
+            plateau->direction_actuel = 'd';
+            break;
+
+        case MLV_KEYBOARD_RIGHT:
+            pos_q.x = plateau->snack[plateau->taille_Snack - 1].x;
+            pos_q.y = plateau->snack[plateau->taille_Snack - 1].y;
+
+            for (i = plateau->taille_Snack - 1; i > 0; i--)
+            {
+                plateau->snack[i] = plateau->snack[i - 1];
+            }
+            plateau->snack[0].y++;
+
+            if (plateau->snack[0].y > plateau->nb_colonne - 1)
+            {
+                plateau->snack[0].y = 0;
+            }
+
+            for (i = 1; i < plateau->taille_Snack; i++)
+            {
+                pos.x = plateau->snack[i].x;
+                pos.y = plateau->snack[i].y;
+                plateau->matrice[pos.x][pos.y].element = SERPENT_CORPS;
+            }
+
+            if (plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element == FRUIT)
+            {
+                plateau->matrice[pos_q.x][pos_q.y].element = SERPENT_CORPS;
+                plateau->taille_Snack++;
+                plateau->snack[plateau->taille_Snack - 1] = pos_q;
+                plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element = VIDE;
+                placer_fruit(plateau);
+            }
+            else
+            {
+                plateau->matrice[pos_q.x][pos_q.y].element = VIDE;
+            }
+            plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element = SERPENT_TETE;
+            plateau->direction_actuel = 'r';
+
+            break;
+
+        case MLV_KEYBOARD_LEFT:
+            pos_q = plateau->snack[plateau->taille_Snack - 1];
+
+            for (i = plateau->taille_Snack - 1; i > 0; i--)
+            {
+                plateau->snack[i] = plateau->snack[i - 1];
+            }
+            plateau->snack[0].y--;
+
+            if (plateau->snack[0].y < 0)
+            {
+                plateau->snack[0].y = plateau->nb_colonne - 1;
+            }
+
+            for (i = 1; i < plateau->taille_Snack; i++)
+            {
+                pos.x = plateau->snack[i].x;
+                pos.y = plateau->snack[i].y;
+                plateau->matrice[pos.x][pos.y].element = SERPENT_CORPS;
+            }
+
+            if (plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element == FRUIT)
+            {
+                plateau->matrice[pos_q.x][pos_q.y].element = SERPENT_CORPS;
+                plateau->taille_Snack++;
+                plateau->snack[plateau->taille_Snack - 1] = pos_q;
+                plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element = VIDE;
+                placer_fruit(plateau);
+            }
+            else
+            {
+                plateau->matrice[pos_q.x][pos_q.y].element = VIDE;
+            }
+            plateau->matrice[plateau->snack[0].x][plateau->snack[0].y].element = SERPENT_TETE;
+            plateau->direction_actuel = 'l';
+            break;
+        default:
+            break;
+        }
+    }
+
+}
